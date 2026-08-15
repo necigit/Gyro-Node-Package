@@ -9,6 +9,12 @@ This pack compresses the full workflow of "model loading → LoRA stack → CLIP
 
 ---
 
+## 🖼️ 效果图 / Preview
+
+![效果图 / Preview](assets/preview.jpg)
+
+---
+
 ## 📦 包含节点 / Included Nodes
 
 | 节点 / Node | 中文名 / CN | 英文名 / EN | 分类 / Category | 说明 / Description |
