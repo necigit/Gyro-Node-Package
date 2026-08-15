@@ -3,9 +3,9 @@
 > **Gyro Tools** — 一个为 ComfyUI 打造的高集成自定义节点工具包
 > **Gyro Tools** — A highly-integrated custom node toolkit for ComfyUI
 
-本包将「模型加载 → LoRA 堆栈 → CLIP 编码 → 采样 → 解码 → 保存图像」的完整工作流压缩为少量节点，大幅减少画布连线与节点数量，尤其适合快速出图与工作流精简。
+本包将「模型加载 → LoRA 堆栈 → CLIP 编码 → 采样 → 解码 → 保存图像」的完整工作流压缩为少量节点，大幅减少画布连线与节点数量，尤其适合快速出图与工作流精简。**所有节点均基于 ComfyUI 官方节点的实现逻辑封装**，与官方节点完全兼容、可无缝混用（详见下文「基于官方节点实现」）。
 
-This pack compresses the full workflow of "model loading → LoRA stack → CLIP encoding → sampling → decoding → image saving" into a handful of nodes, drastically reducing canvas wiring and node count — ideal for quick generation and workflow decluttering.
+This pack compresses the full workflow of "model loading → LoRA stack → CLIP encoding → sampling → decoding → image saving" into a handful of nodes, drastically reducing canvas wiring and node count — ideal for quick generation and workflow decluttering. **Every node is built on the official ComfyUI node implementations**, fully compatible and seamlessly mixable with stock nodes (see "Based on Official Nodes" below).
 
 ---
 
@@ -19,6 +19,23 @@ This pack compresses the full workflow of "model loading → LoRA stack → CLIP
 | `GyroSamplerDecoder` | 陀螺采样解码器 | Sampler Decoder | `gyro/sampling` | KSampler 采样 + 可选 VAE 解码，一步出图 |
 | `GyroMegaPipeline` | 陀螺超级管线（实验） | Mega Pipeline (Experimental) | `gyro/experimental` | 一体化实验节点：加载→LoRA→编码→采样→解码→保存 |
 | `GyroMegaPipelineCkpt` | 陀螺超级管线（Checkpoint版） | Mega Pipeline (Checkpoint) | `gyro/experimental` | 基于 Checkpoint 的一体化节点，逻辑同 `CheckpointLoaderSimple` |
+
+---
+
+## 🧩 基于官方节点实现 / Based on Official Nodes
+
+本包的每个节点都**基于 ComfyUI 官方节点的实现逻辑封装**：直接复用官方的模型加载、采样、文本编码、图像保存等底层函数（如 `load_checkpoint_guess_config`、`comfy.sample.sample`、`vae.decode`、`get_save_image_path`），**零第三方依赖**。因此节点行为与官方节点完全一致，可与官方节点在同一个工作流中无缝混用，并随 ComfyUI 升级保持兼容。
+
+Every node in this pack is **wrapped around the official ComfyUI node implementations**: it directly reuses the official low-level functions for model loading, sampling, text encoding and image saving (e.g. `load_checkpoint_guess_config`, `comfy.sample.sample`, `vae.decode`, `get_save_image_path`), with **zero third-party dependencies**. Node behavior is therefore identical to stock nodes — they mix seamlessly in the same workflow and stay compatible as ComfyUI evolves.
+
+| 陀螺节点 / Gyro Node | 对应的官方节点逻辑 / Based on Official Nodes |
+|---|---|
+| `GyroUnifiedLoader` | `UNETLoader` + `VAELoader` + `CLIPLoader` + `EmptyLatentImage` |
+| `GyroCLIPModule` | `CLIPTextEncode`（正向合并编码 + 负向编码） |
+| `GyroLoraStacker` | `LoraLoader` × 10 |
+| `GyroSamplerDecoder` | `KSampler` + `VAEDecode` |
+| `GyroMegaPipeline` | 上述节点逻辑的缝合 + `SaveImage`（含 prompt 元数据） |
+| `GyroMegaPipelineCkpt` | `CheckpointLoaderSimple` + `LoraLoader`×10 + `CLIPTextEncode` + `KSampler` + `VAEDecode` + `SaveImage` |
 
 ---
 
@@ -92,6 +109,7 @@ Follows the exact logic of the official `CheckpointLoaderSimple`: pick a full **
 - ✅ **提示词分段管理**：质量词 / LoRA 触发词 / 主体描述分栏输入，自动合并编码
 - ✅ **双模式采样**：采样后可选择解码出图或仅输出潜空间
 - ✅ **实验一体化节点**：一条管线直接出图 + 自动保存带元数据的 PNG
+- ✅ **基于官方节点实现**：复用官方加载/采样/编码函数，与官方节点完全兼容、可混用
 
 - ✅ **Minimal canvas**: 6 nodes cover the whole "load → LoRA → encode → sample → decode → save" chain
 - ✅ **Aspect presets**: 16 common ratios, or custom sizes (64–8192, step 8)
@@ -99,6 +117,7 @@ Follows the exact logic of the official `CheckpointLoaderSimple`: pick a full **
 - ✅ **Segmented prompts**: quality / LoRA-trigger / body text in separate fields, auto-merged
 - ✅ **Dual sampling mode**: decode to image or latent-only output
 - ✅ **Experimental mega pipeline**: one node generates and auto-saves metadata-rich PNGs
+- ✅ **Built on official nodes**: reuses official load/sample/encode functions — fully compatible and mixable with stock nodes
 
 ---
 
