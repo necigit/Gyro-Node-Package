@@ -1,0 +1,16 @@
+[project]
+name = "ComfyUI-Gyro-Tools"
+version = "1.0.0"
+description = "陀螺工具包：为 ComfyUI 提供一体化加载器、LoRA 堆栈、采样解码器与超级管线节点 | Gyro Tools: unified loader, LoRA stacker, sampler-decoder and mega-pipeline nodes for ComfyUI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/necigit/Gyro-Node-Package"
+Issues = "https://github.com/necigit/Gyro-Node-Package/issues"
+
+[tool.comfy]
+PublisherId = "necigit"
+DisplayName = "Gyro Tools (陀螺节点包)"
+Icon = ""
